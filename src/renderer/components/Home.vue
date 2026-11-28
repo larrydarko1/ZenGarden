@@ -222,22 +222,6 @@ async function saveSessionNotes(notes: string): Promise<void> {
     }
 }
 
-async function skipSessionNotes(): Promise<void> {
-    try {
-        await createMeditation(
-            new Date(completedAt.value).toISOString(),
-            Math.round(completedMeditationDuration.value / 60),
-            '',
-        );
-        await fetchMeditations();
-        showNotes.value = false;
-    } catch (error) {
-        // The notes stay open, so saving again is one click away
-        log.error('Failed to save the meditation', error);
-        notify.error(t('errors.save_meditation_failed'));
-    }
-}
-
 async function handleVaultOpened(path: string): Promise<void> {
     vaultPath.value = path;
     await loadSettings();
@@ -329,8 +313,8 @@ onUnmounted(() => {
             <SessionNotes
                 v-if="showNotes"
                 @save="saveSessionNotes"
-                @skip="skipSessionNotes"
-                @close="skipSessionNotes" />
+                @skip="saveSessionNotes('')"
+                @close="saveSessionNotes('')" />
 
             <div
                 v-if="!meditationActive"

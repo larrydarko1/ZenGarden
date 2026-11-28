@@ -9,7 +9,7 @@ import { defineConfig } from '@larrydarko/lint-config/config';
  * regrow to the old number.
  */
 const LENGTH_BASELINE: Record<string, number> = {
-    'src/renderer/components/Home.vue': 486,
+    'src/renderer/components/Home.vue': 479,
 };
 
 export default defineConfig({
