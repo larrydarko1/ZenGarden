@@ -444,5 +444,18 @@
         "Lass los und sei einfach.",
         "Balance ist nichts, was du findest, es ist etwas, das du erschaffst.",
         "Frieden kommt von innen."
-    ]
+    ],
+    "notifications": {
+        "region": "Benachrichtigungen",
+        "dismiss": "Benachrichtigung schließen"
+    },
+    "errors": {
+        "save_settings_failed": "Die Änderung gilt jetzt, konnte aber nicht gespeichert werden und fehlt beim nächsten Mal vielleicht.",
+        "read_settings_failed": "Die Einstellungen konnten nicht aus dem Tresor gelesen werden.",
+        "save_meditation_failed": "Diese Sitzung konnte nicht gespeichert werden. Bitte erneut versuchen.",
+        "close_vault_failed": "Der Tresor konnte nicht geschlossen werden.",
+        "open_vault_failed": "Der Tresor konnte nicht geöffnet werden. Bitte erneut auswählen.",
+        "switch_vault_failed": "Der Tresor konnte nicht gewechselt werden.",
+        "read_vault_location_failed": "Der Speicherort des Tresors konnte nicht gelesen werden."
+    }
 }

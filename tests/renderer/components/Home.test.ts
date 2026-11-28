@@ -5,6 +5,8 @@ import BottomNav from '@/renderer/components/home/BottomNav.vue';
 import SessionNotes from '@/renderer/components/SessionNotes.vue';
 import SettingsPopup from '@/renderer/components/SettingsPopup.vue';
 import VaultPicker from '@/renderer/components/VaultPicker.vue';
+import { useNotifications } from '@/renderer/composables/ui/useNotifications';
+import { i18n } from '@/renderer/i18n';
 // Found by the real component, so each $emit is checked against the events it declares.
 import type * as Store from '@/renderer/store';
 import type { Settings } from '@/renderer/store/types';
@@ -98,7 +100,10 @@ const stubs = {
     SettingsPopup: { name: 'SettingsPopup', template: '<div class="settings-stub" />' },
 };
 
+const { notifications, dismiss } = useNotifications();
+
 const settle = () => new Promise((resolve) => setTimeout(resolve, 0));
+const shown = (): string[] => notifications.value.map((notification) => notification.message);
 const mountHome = () => mountWithI18n(Home, { global: { stubs } });
 
 async function mountWithVault() {
@@ -111,6 +116,7 @@ async function mountWithVault() {
 
 beforeEach(() => {
     vi.clearAllMocks();
+    for (const notification of [...notifications.value]) dismiss(notification.id);
     meditationActive.value = false;
     showNotes.value = false;
     showBellConfig.value = false;
@@ -183,7 +189,7 @@ describe('Home', () => {
             wrapper.unmount();
         });
 
-        it('falls back to the picker and logs why when the vault cannot be resolved', async () => {
+        it('falls back to the picker and says so when the vault cannot be resolved', async () => {
             mockGetVaultPath.mockRejectedValue(new Error('unreadable state'));
             const wrapper = mountHome();
             await settle();
@@ -191,6 +197,7 @@ describe('Home', () => {
 
             expect(wrapper.find('.vault-picker-stub').exists()).toBe(true);
             expect(mockLogError).toHaveBeenCalledWith('Failed to resolve the vault', expect.any(Error));
+            expect(shown()).toEqual([i18n.global.t('errors.open_vault_failed')]);
             wrapper.unmount();
         });
     });
@@ -207,7 +214,7 @@ describe('Home', () => {
             wrapper.unmount();
         });
 
-        it('keeps the vault open and logs why when closing fails', async () => {
+        it('keeps the vault open and says so when closing fails', async () => {
             mockCloseVault.mockRejectedValue(new Error('offline'));
             const wrapper = await mountWithVault();
 
@@ -217,6 +224,7 @@ describe('Home', () => {
 
             expect(wrapper.find('.bottom-nav-stub').exists()).toBe(true);
             expect(mockLogError).toHaveBeenCalledWith('Failed to close vault', expect.any(Error));
+            expect(shown()).toEqual([i18n.global.t('errors.close_vault_failed')]);
             wrapper.unmount();
         });
     });
@@ -460,7 +468,7 @@ describe('Home', () => {
             wrapper.unmount();
         });
 
-        it('keeps the panel open when the write fails, so the note is not lost', async () => {
+        it('keeps the panel open and says so when the write fails, so the note is not lost', async () => {
             mockCreateMeditation.mockRejectedValue(new Error('disk full'));
             const wrapper = await mountWithVault();
             showNotes.value = true;
@@ -471,6 +479,7 @@ describe('Home', () => {
             await wrapper.vm.$nextTick();
 
             expect(wrapper.find('.session-notes-stub').exists()).toBe(true);
+            expect(shown()).toEqual([i18n.global.t('errors.save_meditation_failed')]);
             wrapper.unmount();
         });
     });

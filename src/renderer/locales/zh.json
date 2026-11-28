@@ -431,5 +431,18 @@
         "放下，只是存在。",
         "平衡不是你找到的东西，而是你创造的东西。",
         "平静来自内心。"
-    ]
+    ],
+    "notifications": {
+        "region": "通知",
+        "dismiss": "关闭通知"
+    },
+    "errors": {
+        "save_settings_failed": "更改已生效，但未能保存，下次可能会丢失。",
+        "read_settings_failed": "无法从库中读取你的设置。",
+        "save_meditation_failed": "无法保存本次冥想。请重试。",
+        "close_vault_failed": "无法关闭库。",
+        "open_vault_failed": "无法打开你的库。请重新选择。",
+        "switch_vault_failed": "无法更换库。",
+        "read_vault_location_failed": "无法读取库的位置。"
+    }
 }

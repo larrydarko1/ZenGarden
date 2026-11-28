@@ -444,5 +444,18 @@
         "Suelta y simplemente sé.",
         "El equilibrio no es algo que encuentras, es algo que creas.",
         "La paz viene de dentro."
-    ]
+    ],
+    "notifications": {
+        "region": "Notificaciones",
+        "dismiss": "Descartar notificación"
+    },
+    "errors": {
+        "save_settings_failed": "El cambio se aplica ahora, pero no se pudo guardar y puede perderse la próxima vez.",
+        "read_settings_failed": "No se pudieron leer tus ajustes de la bóveda.",
+        "save_meditation_failed": "No se pudo guardar esta sesión. Inténtalo de nuevo.",
+        "close_vault_failed": "No se pudo cerrar la bóveda.",
+        "open_vault_failed": "No se pudo abrir tu bóveda. Vuelve a elegirla.",
+        "switch_vault_failed": "No se pudo cambiar la bóveda.",
+        "read_vault_location_failed": "No se pudo leer la ubicación de la bóveda."
+    }
 }

@@ -444,5 +444,18 @@
         "Let go and just be.",
         "Balance is not something you find, it's something you create.",
         "Peace comes from within."
-    ]
+    ],
+    "notifications": {
+        "region": "Notifications",
+        "dismiss": "Dismiss notification"
+    },
+    "errors": {
+        "save_settings_failed": "The change applies now, but it could not be saved and may be gone next time.",
+        "read_settings_failed": "Your settings could not be read from the vault.",
+        "save_meditation_failed": "This session could not be saved. Try again.",
+        "close_vault_failed": "The vault could not be closed.",
+        "open_vault_failed": "Your vault could not be opened. Choose it again.",
+        "switch_vault_failed": "The vault could not be changed.",
+        "read_vault_location_failed": "The vault location could not be read."
+    }
 }

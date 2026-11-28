@@ -19,6 +19,7 @@ import SessionNotes from '@/renderer/components/SessionNotes.vue';
 import SettingsPopup from '@/renderer/components/SettingsPopup.vue';
 import VaultPicker from '@/renderer/components/VaultPicker.vue';
 import ZenPhilosophy from '@/renderer/components/ZenPhilosophy.vue';
+import { notify } from '@/renderer/composables/ui/useNotifications';
 import { useMeditationSession } from '@/renderer/composables/useMeditationSession';
 import {
     getMeditations,
@@ -201,6 +202,7 @@ async function loadSettings(): Promise<void> {
         emit('language-changed', settings.language);
     } catch (error) {
         log.error('Failed to read vault settings', error);
+        notify.error(t('errors.read_settings_failed'));
     }
 }
 
@@ -213,22 +215,10 @@ async function saveSessionNotes(notes: string): Promise<void> {
         );
         await fetchMeditations();
         showNotes.value = false;
-    } catch {
-        // Saving meditation failed — UI handles gracefully
-    }
-}
-
-async function skipSessionNotes(): Promise<void> {
-    try {
-        await createMeditation(
-            new Date(completedAt.value).toISOString(),
-            Math.round(completedMeditationDuration.value / 60),
-            '',
-        );
-        await fetchMeditations();
-        showNotes.value = false;
-    } catch {
-        // Saving meditation failed — UI handles gracefully
+    } catch (error) {
+        // The notes stay open, so saving again is one click away
+        log.error('Failed to save the meditation', error);
+        notify.error(t('errors.save_meditation_failed'));
     }
 }
 
@@ -245,6 +235,7 @@ async function handleCloseVault(): Promise<void> {
         meditations.value = [];
     } catch (error) {
         log.error('Failed to close vault', error);
+        notify.error(t('errors.close_vault_failed'));
     }
 }
 
@@ -280,6 +271,7 @@ onMounted(async () => {
         vaultPath.value ??= remembered;
     } catch (error) {
         log.error('Failed to resolve the vault', error);
+        notify.error(t('errors.open_vault_failed'));
     }
     if (vaultPath.value !== null) {
         await loadSettings();
@@ -321,8 +313,8 @@ onUnmounted(() => {
             <SessionNotes
                 v-if="showNotes"
                 @save="saveSessionNotes"
-                @skip="skipSessionNotes"
-                @close="skipSessionNotes" />
+                @skip="saveSessionNotes('')"
+                @close="saveSessionNotes('')" />
 
             <div
                 v-if="!meditationActive"

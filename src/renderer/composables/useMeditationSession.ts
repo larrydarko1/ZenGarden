@@ -125,7 +125,7 @@ export function useMeditationSession(customInput: CustomInputRef): MeditationSes
         alertAudio.value ??= new Audio('./alert.mp3');
         alertAudio.value.currentTime = 0;
         alertAudio.value.play().catch(() => {
-            // Alert audio playback failed silently
+            // A refused playback (no output device, the autoplay policy) misses only the sound; the session ends on screen
         });
     }
 
@@ -137,7 +137,7 @@ export function useMeditationSession(customInput: CustomInputRef): MeditationSes
         bellAudioInstance = new Audio(`./bell${bellSound.value}.mp3`);
         bellAudioInstance.volume = 0.5;
         bellAudioInstance.play().catch(() => {
-            // Bell audio playback failed silently
+            // A refused playback misses only this bell; the countdown carries on
         });
     }
 
@@ -193,8 +193,8 @@ export function useMeditationSession(customInput: CustomInputRef): MeditationSes
             durationSec: selectedDuration.value * 60,
             bellIntervalSec: bellEnabled.value ? bellInterval.value * 60 : 0,
             bellAsset: `bell${bellSound.value}.mp3`,
+            // eslint-disable-next-line larry/catch-reports -- the session carries on, ringing from here instead: right while the screen is on, silent once locked
         }).catch((error: unknown) => {
-            // Fall back to ringing from here: right while the screen is on, silent once locked.
             nativeSession = false;
             log.warn('Native meditation timer failed to start', error);
         });
@@ -209,6 +209,7 @@ export function useMeditationSession(customInput: CustomInputRef): MeditationSes
             bellInterval: bellInterval.value,
             bellSound: bellSound.value,
         };
+        // eslint-disable-next-line larry/catch-reports -- the save only lets a session survive Android reloading the app; the running one is unaffected
         savePendingSession(pending).catch((error: unknown) => {
             log.warn('Failed to save the meditation session', error);
         });
@@ -223,6 +224,7 @@ export function useMeditationSession(customInput: CustomInputRef): MeditationSes
     function stopNativeSession(): void {
         if (!nativeSession) return;
         nativeSession = false;
+        // eslint-disable-next-line larry/catch-reports -- a native timer that failed to stop ends itself when its time runs out
         stopNativeTimer().catch((error: unknown) => {
             log.warn('Native meditation timer failed to stop', error);
         });
@@ -231,9 +233,11 @@ export function useMeditationSession(customInput: CustomInputRef): MeditationSes
     /** The session needs nothing more: it was stopped, or its notes were written or skipped. */
     function forgetSession(): void {
         if (!hasNativeTimer()) return;
+        // eslint-disable-next-line larry/catch-reports -- a session left saved only reopens its notes on the next start, where they can be skipped
         clearPendingSession().catch((error: unknown) => {
             log.warn('Failed to clear the meditation session', error);
         });
+        // eslint-disable-next-line larry/catch-reports -- a reminder left showing only points at notes that are already written or skipped
         dismissEndReminder().catch((error: unknown) => {
             log.warn('Failed to dismiss the session reminder', error);
         });
@@ -301,6 +305,7 @@ export function useMeditationSession(customInput: CustomInputRef): MeditationSes
         let pending: PendingSession | null = null;
         try {
             pending = await loadPendingSession();
+            // eslint-disable-next-line larry/catch-reports -- with nothing read there is nothing to restore, and the app opens as on a fresh start
         } catch (error) {
             log.warn('Failed to read the saved meditation session', error);
         }

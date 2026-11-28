@@ -3,6 +3,8 @@ import { ref, onMounted } from 'vue';
 import { useI18n } from 'vue-i18n';
 
 import Home from '@/renderer/components/Home.vue';
+import NotificationCenter from '@/renderer/components/NotificationCenter.vue';
+import { notify } from '@/renderer/composables/ui/useNotifications';
 import { updateTheme, updateLanguage } from '@/renderer/store';
 import type { Language } from '@/renderer/store/types';
 import { log } from '@/renderer/utils/logger';
@@ -10,7 +12,7 @@ import { isDesktop } from '@/renderer/utils/platform';
 
 const LANGUAGES: readonly Language[] = ['en', 'es', 'it', 'fr', 'de', 'pt', 'zh', 'ja'];
 
-const { locale } = useI18n();
+const { locale, t } = useI18n();
 
 const currentTheme = ref<'light' | 'dark'>('dark');
 const meditationActive = ref(false); // controlled by Home.vue
@@ -43,6 +45,7 @@ async function setTheme(theme: string): Promise<void> {
         await updateTheme(theme);
     } catch (err) {
         log.error('Failed to update theme', err);
+        notify.error(t('errors.save_settings_failed'));
     }
 }
 
@@ -53,6 +56,7 @@ async function setLanguage(language: string): Promise<void> {
         await updateLanguage(language);
     } catch (err) {
         log.error('Failed to update language', err);
+        notify.error(t('errors.save_settings_failed'));
     }
 }
 
@@ -72,5 +76,6 @@ onMounted(() => {
             @language-changed="applyVaultLanguage"
             @theme-change="setTheme"
             @language-change="setLanguage" />
+        <NotificationCenter />
     </div>
 </template>
