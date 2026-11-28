@@ -444,5 +444,18 @@
         "Lâche prise et sois simplement.",
         "L'équilibre n'est pas quelque chose que tu trouves, c'est quelque chose que tu crées.",
         "La paix vient de l'intérieur."
-    ]
+    ],
+    "notifications": {
+        "region": "Notifications",
+        "dismiss": "Ignorer la notification"
+    },
+    "errors": {
+        "save_settings_failed": "Le changement s’applique maintenant, mais il n’a pas pu être enregistré et risque d’être perdu la prochaine fois.",
+        "read_settings_failed": "Impossible de lire vos réglages dans le coffre.",
+        "save_meditation_failed": "Impossible d’enregistrer cette séance. Réessayez.",
+        "close_vault_failed": "Impossible de fermer le coffre.",
+        "open_vault_failed": "Impossible d’ouvrir votre coffre. Choisissez-le à nouveau.",
+        "switch_vault_failed": "Impossible de changer de coffre.",
+        "read_vault_location_failed": "Impossible de lire l’emplacement du coffre."
+    }
 }

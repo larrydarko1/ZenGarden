@@ -1,6 +1,7 @@
 import { describe, it, expect, vi, beforeEach } from 'vitest';
 
 import Home from '@/renderer/components/Home.vue';
+import { useNotifications } from '@/renderer/composables/ui/useNotifications';
 import { i18n } from '@/renderer/i18n';
 import type * as Store from '@/renderer/store';
 import { mountWithI18n } from '@test-utils';
@@ -28,11 +29,15 @@ const HomeStub = { name: 'Home', template: '<div class="home-stub" />' };
 
 const App = (await import('@/renderer/App.vue')).default;
 
+const { notifications, dismiss } = useNotifications();
+const shown = (): string[] => notifications.value.map((notification) => notification.message);
+
 const mountApp = () => mountWithI18n(App, { global: { stubs: { Home: HomeStub } } });
 // Found by the real component, so each $emit is checked against the events Home declares.
 const home = (wrapper: ReturnType<typeof mountApp>) => wrapper.findComponent(Home);
 
 beforeEach(() => {
+    for (const notification of [...notifications.value]) dismiss(notification.id);
     vi.clearAllMocks();
     mockIsDesktop.mockReturnValue(false);
     i18n.global.locale.value = 'en';
@@ -104,7 +109,7 @@ describe('App', () => {
             wrapper.unmount();
         });
 
-        it('keeps the applied theme when the write fails, and logs why', async () => {
+        it('keeps the applied theme when the write fails, and says it was not saved', async () => {
             mockUpdateTheme.mockRejectedValueOnce(new Error('disk full'));
             const wrapper = mountApp();
 
@@ -113,6 +118,7 @@ describe('App', () => {
 
             expect(wrapper.find('#app').classes()).toContain('light');
             expect(mockLogError).toHaveBeenCalledWith('Failed to update theme', expect.any(Error));
+            expect(shown()).toEqual([i18n.global.t('errors.save_settings_failed')]);
             wrapper.unmount();
         });
     });

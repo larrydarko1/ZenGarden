@@ -431,5 +431,18 @@
         "手放して、ただ存在しましょう。",
         "バランスは見つけるものではなく、創り出すものです。",
         "平和は内から来ます。"
-    ]
+    ],
+    "notifications": {
+        "region": "通知",
+        "dismiss": "通知を閉じる"
+    },
+    "errors": {
+        "save_settings_failed": "変更は今は反映されていますが、保存できなかったため次回は元に戻る可能性があります。",
+        "read_settings_failed": "ボールトから設定を読み込めませんでした。",
+        "save_meditation_failed": "このセッションを保存できませんでした。もう一度お試しください。",
+        "close_vault_failed": "ボールトを閉じられませんでした。",
+        "open_vault_failed": "ボールトを開けませんでした。もう一度選択してください。",
+        "switch_vault_failed": "ボールトを切り替えられませんでした。",
+        "read_vault_location_failed": "ボールトの場所を読み込めませんでした。"
+    }
 }

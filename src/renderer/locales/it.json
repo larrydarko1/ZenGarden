@@ -444,5 +444,18 @@
         "Lascia andare e sii semplicemente.",
         "L'equilibrio non è qualcosa che trovi, è qualcosa che crei.",
         "La pace viene da dentro."
-    ]
+    ],
+    "notifications": {
+        "region": "Notifiche",
+        "dismiss": "Chiudi notifica"
+    },
+    "errors": {
+        "save_settings_failed": "La modifica vale da subito, ma non è stato possibile salvarla e potrebbe sparire la prossima volta.",
+        "read_settings_failed": "Impossibile leggere le impostazioni dall’archivio.",
+        "save_meditation_failed": "Impossibile salvare questa sessione. Riprova.",
+        "close_vault_failed": "Impossibile chiudere l’archivio.",
+        "open_vault_failed": "Impossibile aprire il tuo archivio. Sceglilo di nuovo.",
+        "switch_vault_failed": "Impossibile cambiare archivio.",
+        "read_vault_location_failed": "Impossibile leggere la posizione dell’archivio."
+    }
 }

@@ -1,6 +1,8 @@
 import { describe, it, expect, vi, beforeEach, afterEach, type Mock } from 'vitest';
 
 import SettingsPopup from '@/renderer/components/SettingsPopup.vue';
+import { useNotifications } from '@/renderer/composables/ui/useNotifications';
+import { i18n } from '@/renderer/i18n';
 import type * as Store from '@/renderer/store';
 import { mountWithI18n, nth } from '@test-utils';
 
@@ -17,6 +19,9 @@ vi.mock('@/renderer/store', () => ({
     chooseVault: () => mockChooseVault(),
     findVaultPath: () => mockGetVaultPath(),
 }));
+
+const { notifications, dismiss } = useNotifications();
+const shown = (): string[] => notifications.value.map((notification) => notification.message);
 
 const settle = () => new Promise((resolve) => setTimeout(resolve, 0));
 
@@ -38,6 +43,7 @@ function stubReload(): Mock<() => void> {
 
 beforeEach(() => {
     vi.clearAllMocks();
+    for (const notification of [...notifications.value]) dismiss(notification.id);
     mockCanChooseVault.mockResolvedValue(true);
     mockGetVaultPath.mockResolvedValue('/home/monk/journal');
     mockChooseVault.mockResolvedValue('/home/monk/other');
@@ -139,6 +145,19 @@ describe('SettingsPopup', () => {
         await settle();
 
         expect(reload).not.toHaveBeenCalled();
+        wrapper.unmount();
+    });
+
+    it('stays put and says so when switching fails', async () => {
+        const reload = stubReload();
+        mockChooseVault.mockRejectedValue(new Error('unreadable'));
+        const wrapper = await mountReady();
+
+        await wrapper.find('.vault-switch').trigger('click');
+        await settle();
+
+        expect(reload).not.toHaveBeenCalled();
+        expect(shown()).toEqual([i18n.global.t('errors.switch_vault_failed')]);
         wrapper.unmount();
     });
 

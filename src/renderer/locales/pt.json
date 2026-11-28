@@ -444,5 +444,18 @@
         "Deixe ir e apenas seja.",
         "Equilíbrio não é algo que você encontra, é algo que você cria.",
         "A paz vem de dentro."
-    ]
+    ],
+    "notifications": {
+        "region": "Notificações",
+        "dismiss": "Dispensar notificação"
+    },
+    "errors": {
+        "save_settings_failed": "A alteração já está aplicada, mas não foi possível guardá-la e pode perder-se da próxima vez.",
+        "read_settings_failed": "Não foi possível ler as suas definições do cofre.",
+        "save_meditation_failed": "Não foi possível guardar esta sessão. Tente novamente.",
+        "close_vault_failed": "Não foi possível fechar o cofre.",
+        "open_vault_failed": "Não foi possível abrir o seu cofre. Escolha-o novamente.",
+        "switch_vault_failed": "Não foi possível mudar de cofre.",
+        "read_vault_location_failed": "Não foi possível ler a localização do cofre."
+    }
 }

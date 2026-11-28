@@ -2,6 +2,7 @@
 import { ref, onMounted } from 'vue';
 import { useI18n } from 'vue-i18n';
 
+import { notify } from '@/renderer/composables/ui/useNotifications';
 import { vaultIsPickable, chooseVault, findVaultPath } from '@/renderer/store';
 import { log } from '@/renderer/utils/logger';
 
@@ -46,6 +47,7 @@ async function switchVault(): Promise<void> {
         if (path !== null) window.location.reload();
     } catch (error) {
         log.error('Failed to switch vault', error);
+        notify.error(t('errors.switch_vault_failed'));
     }
 }
 
@@ -55,6 +57,7 @@ onMounted(async () => {
         vaultPath.value = await findVaultPath();
     } catch (error) {
         log.error('Failed to read the vault location', error);
+        notify.error(t('errors.read_vault_location_failed'));
     }
 });
 </script>
