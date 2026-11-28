@@ -37,9 +37,6 @@ vi.mock('@/renderer/utils/logger', () => ({
     log: { error: (...args: unknown[]) => mockLogError(...args), warn: vi.fn(), info: vi.fn(), debug: vi.fn() },
 }));
 
-const { notifications, dismiss } = useNotifications();
-const shown = (): string[] => notifications.value.map((notification) => notification.message);
-
 const meditationActive = ref(false);
 const showNotes = ref(false);
 const showBellConfig = ref(false);
@@ -103,7 +100,10 @@ const stubs = {
     SettingsPopup: { name: 'SettingsPopup', template: '<div class="settings-stub" />' },
 };
 
+const { notifications, dismiss } = useNotifications();
+
 const settle = () => new Promise((resolve) => setTimeout(resolve, 0));
+const shown = (): string[] => notifications.value.map((notification) => notification.message);
 const mountHome = () => mountWithI18n(Home, { global: { stubs } });
 
 async function mountWithVault() {
