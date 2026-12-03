@@ -37,6 +37,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ### Security
 
 - Updated dependencies.
+- The desktop app no longer carries the Capacitor command-line tool, a build tool for the Android
+  app that nothing in the desktop app runs. Its 90 dependencies went with it, among them a `tar`
+  with known high-severity flaws, and the app's bundle is 17 MB smaller.
 
 ## [2.1.2] - 2026-09-17
 
