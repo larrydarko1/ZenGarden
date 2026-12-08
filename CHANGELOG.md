@@ -37,6 +37,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ### Security
 
 - Updated dependencies.
+- Translations are rendered with vue-i18n 11.4.27, which fixes two high-severity flaws in how
+  it escapes translation parameters and translated HTML.
 - The desktop app no longer carries the Capacitor command-line tool, a build tool for the Android
   app that nothing in the desktop app runs. Its 90 dependencies went with it, among them a `tar`
   with known high-severity flaws, and the app's bundle is 17 MB smaller.
