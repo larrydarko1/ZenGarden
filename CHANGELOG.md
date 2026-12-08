@@ -24,15 +24,17 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - A failure that used to pass unnoticed now says so in a notice at the bottom right: saving a
   session or its notes, saving the theme or the language, reading the settings, and opening,
   closing or changing the vault.
+- On Android, the interval bells and the end alert now sound while the screen is locked, and a
+  notification shows the session running, then reminds you to write its notes when it ends.
+- On Android, a session the system reloads midway, for example while the screen is locked, picks
+  up where it was, and is saved with the time it ended rather than the time its notes were saved.
+- The meditation calendar fits narrow screens instead of running past its panel.
+- Two release runs can no longer overlap, so a release's installers always come from the commit its tag points at.
+- A failed release can only be finished by re-running it. A later commit with the same version now stops with an error instead of shipping its own installers under the earlier commit's tag.
 
 ### Removed
 
 - The `cap:open:android` and `cap:run:android` scripts, which depended on Android Studio.
-
-### Fixed
-
-- Two release runs can no longer overlap, so a release's installers always come from the commit its tag points at.
-- A failed release can only be finished by re-running it. A later commit with the same version now stops with an error instead of shipping its own installers under the earlier commit's tag.
 
 ### Security
 
