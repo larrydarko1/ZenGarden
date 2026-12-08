@@ -19,18 +19,15 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Desktop builds now run on Electron 45, and the toolchain moved to Vite 8, Vitest 5 and electron-vite 6.
 - The Android app is built for Android System WebView 136 or newer, the first that runs all of ES2025.
 
-### Fixed
-
-- A failure that used to pass unnoticed now says so in a notice at the bottom right: saving a
-  session or its notes, saving the theme or the language, reading the settings, and opening,
-  closing or changing the vault.
-
 ### Removed
 
 - The `cap:open:android` and `cap:run:android` scripts, which depended on Android Studio.
 
 ### Fixed
 
+- A failure that used to pass unnoticed now says so in a notice at the bottom right: saving a
+  session or its notes, saving the theme or the language, reading the settings, and opening,
+  closing or changing the vault.
 - Two release runs can no longer overlap, so a release's installers always come from the commit its tag points at.
 - A failed release can only be finished by re-running it. A later commit with the same version now stops with an error instead of shipping its own installers under the earlier commit's tag.
 
