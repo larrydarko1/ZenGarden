@@ -7,9 +7,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [2.1.3] - 2026-12-08
+
 ### Added
 
-- The release schedule in the README: a feature release every quarter, and fixes for urgent bugs within 7 days. A quarter with nothing new has no release.
+- The release schedule in the README: a feature release every quarter, and fixes for urgent bugs within 7 days.
 
 ### Changed
 
@@ -19,21 +21,28 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Desktop builds now run on Electron 45, and the toolchain moved to Vite 8, Vitest 5 and electron-vite 6.
 - The Android app is built for Android System WebView 136 or newer, the first that runs all of ES2025.
 
-### Removed
-
-- The `cap:open:android` and `cap:run:android` scripts, which depended on Android Studio.
-
 ### Fixed
 
 - A failure that used to pass unnoticed now says so in a notice at the bottom right: saving a
   session or its notes, saving the theme or the language, reading the settings, and opening,
   closing or changing the vault.
+- On Android, the interval bells and the end alert now sound while the screen is locked, and a
+  notification shows the session running, then reminds you to write its notes when it ends.
+- On Android, a session the system reloads midway, for example while the screen is locked, picks
+  up where it was, and is saved with the time it ended rather than the time its notes were saved.
+- The meditation calendar fits narrow screens instead of running past its panel.
 - Two release runs can no longer overlap, so a release's installers always come from the commit its tag points at.
 - A failed release can only be finished by re-running it. A later commit with the same version now stops with an error instead of shipping its own installers under the earlier commit's tag.
+
+### Removed
+
+- The `cap:open:android` and `cap:run:android` scripts, which depended on Android Studio.
 
 ### Security
 
 - Updated dependencies.
+- Translations are rendered with vue-i18n 11.4.27, which fixes two high-severity flaws in how
+  it escapes translation parameters and translated HTML.
 - The desktop app no longer carries the Capacitor command-line tool, a build tool for the Android
   app that nothing in the desktop app runs. Its 90 dependencies went with it, among them a `tar`
   with known high-severity flaws, and the app's bundle is 17 MB smaller.
@@ -167,7 +176,8 @@ commit, so these releases are written as one, and each line names the version it
 
 - Security fix (1.0.9).
 
-[Unreleased]: https://github.com/larrydarko1/zengarden/compare/v2.1.2...HEAD
+[Unreleased]: https://github.com/larrydarko1/zengarden/compare/v2.1.3...HEAD
+[2.1.3]: https://github.com/larrydarko1/zengarden/compare/v2.1.2...v2.1.3
 [2.1.2]: https://github.com/larrydarko1/zengarden/compare/v2.1.0...v2.1.2
 [2.1.0]: https://github.com/larrydarko1/zengarden/compare/v2.0.0...v2.1.0
 [2.0.0]: https://github.com/larrydarko1/zengarden/compare/v1.2.0...v2.0.0
