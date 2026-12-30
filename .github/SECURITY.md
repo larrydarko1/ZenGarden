@@ -1,5 +1,8 @@
 # Security Policy
 
+**ZenGarden is no longer maintained (December 2026).** No version gets security fixes anymore, and 2.1.3
+is the last release. The Electron and Chromium inside it will not be updated.
+
 ## Security Architecture
 
 ZenGarden is a **local-first, cross-platform application** with a fully offline architecture:
@@ -29,43 +32,16 @@ Your meditation data, emotions, and journal entries never leave your device.
 
 ## Reporting a Vulnerability
 
-**Do not open a public issue.** ZenGarden has no auto-update — installed copies stay on whatever
-version the user downloaded until they choose to replace it. A public report is therefore a working
-disclosure against every existing install, and unlike a web app there is no way to push the fix out.
-
-Email the maintainer at <hello@larrydarko.dev> instead. Private reporting on GitHub is not enabled,
-so email is the only private channel — reports sent any other way risk being public.
-
-Please include:
-
-- Description of the vulnerability
-- Steps to reproduce
-- Potential impact
-- Suggested fix (if applicable)
-
-Expect an acknowledgement within a week. ZenGarden is maintained by one person, so a fix timeline depends on severity; you will be told which release carries the fix, and credited in it unless you ask not to be.
-
-## Scope
-
-In scope: anything reachable in the Electron app or its IPC surface — preload bridge escapes,
-renderer code execution, IPC handlers that read or write outside the open vault, and any way for renderer-supplied input to reach the filesystem as a path. The same surface on Android, via the Capacitor adapter, counts too.
-
-Out of scope: findings that require an attacker to already have the user's filesystem or OS account.
-The vault holds plain JSON files under the user's own permissions by design, so "another local process can read the journal" is the threat model working as intended, not a vulnerability. ZenGarden has no accounts and never had a security boundary between users of the same machine — that boundary is the operating system's.
-
-Dependency advisories with no reachable path in ZenGarden's code are tracked in the audit gate's
-allowlist ([larry.config.ts](../larry.config.ts)) rather than reported as vulnerabilities. Each
-entry carries the reason it cannot be fixed here, and CI fails once the advisory stops being
-reported — upstream shipped a fix, so the waiver has to go.
+There is nobody to fix a report, so please don't send one. If you maintain a fork, publish your own
+contact for security reports.
 
 ## Supported Versions
 
-Security issues are fixed in the latest release only. There are no backports — upgrade is the
-remediation path.
+None.
 
 ## Security Best Practices for Users
 
-- Keep the app updated to the latest version
+- Use 2.1.3, the last release, or a fork that is still maintained
 - Put the vault somewhere only your OS account can read
 - Regularly back up the vault folder
 - Only download from official releases

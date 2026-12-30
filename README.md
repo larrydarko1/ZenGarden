@@ -1,5 +1,10 @@
 <img src="public/banner.png">
 
+> **ZenGarden is no longer maintained (December 2026).** 2.1.3 is the last release. It still works, and
+> your journal stays yours: plain JSON files in the folder you chose. There will be no more fixes,
+> including security fixes and Electron updates. The code is MIT licensed, so you're welcome to fork it.
+> Thank you for using it.
+
 ZenGarden is a **local-first, cross-platform meditation app** built with **Electron** (desktop), **Capacitor** (mobile), **Vue 3**, and TypeScript. Your journal lives in a **vault** — a folder you choose, holding plain JSON files. No server, no cloud, no account. Features a meditation timer with bell sounds, a meditation calendar and a few relaxing Zen animations.
 
 > **Prebuilt binaries are published for Linux only.** The source is MIT licensed and runs on macOS
@@ -72,9 +77,9 @@ ZenGarden is built with privacy and security as core principles:
 - ✅ **Deny-all permissions** - Camera, microphone, geolocation and every other web permission are refused at the session level
 - ✅ **Open source** - Full transparency — audit the code yourself
 
-### Reporting Security Issues
+### Security Fixes
 
-If you discover a security vulnerability, please see [SECURITY.md](.github/SECURITY.md) for reporting instructions.
+There are no more security fixes. See [SECURITY.md](.github/SECURITY.md).
 
 ## Data Storage
 
@@ -254,7 +259,7 @@ Releases carry Linux packages only. macOS and Android are both absent for the sa
 - **macOS** needs a paid Apple developer certificate. An ad-hoc signature is rejected by Gatekeeper often enough — the "app is damaged" dialog — that the download caused more problems than it solved.
 - **Android** needs a signing key, and a build signed with a throwaway key installs only after the user allows "install from unknown sources". Handing out an APK on those terms teaches a habit worth not teaching.
 
-Both build targets are still in the repository and are deliberately kept working. ZenGarden is MIT licensed, so if you want it on either platform, build it — the vault format is identical, so a folder you build for yourself opens the same journal as a released Linux build.
+Both build targets are still in the repository. ZenGarden is MIT licensed, so if you want it on either platform, build it — the vault format is identical, so a folder you build for yourself opens the same journal as a released Linux build.
 
 **macOS:**
 
@@ -280,11 +285,8 @@ with your own key, generate a keystore, wire it into `android/app/build.gradle`,
 Nothing about the app is crippled on either platform — the platform-specific paths are all still
 there.
 
-What "unsupported" means in practice: the maintainer does not run macOS anymore and cannot reproduce
-or verify anything there; Android is developed against but has no distribution channel. Bug reports
-from self-built platforms are welcome and will be read, but they are fixed on a best-effort basis,
-and CI never builds or tests them. The same applies to Windows, which has no build target at all —
-`electron-builder --win` may well work, but nobody has checked.
+CI never built or tested either one. Windows has no build target at all — `electron-builder --win`
+may well work, but nobody has checked.
 
 ### Installing the App
 
@@ -294,10 +296,6 @@ After building:
 2. Double-click the installer for your platform
 3. Follow installation prompts
 4. Launch "ZenGarden" from your applications menu
-
-## Releases
-
-ZenGarden gets a feature release four times a year, on the second Tuesday of March, June, September and December. A bug that loses data, opens a security hole, crashes ZenGarden, stops it opening or saving, or breaks a common task with no workaround is fixed within 7 days of being confirmed, in a release of its own. What the next release contains is listed under `[Unreleased]` in [CHANGELOG.md](CHANGELOG.md); if that list is empty on a release day, there is no release that quarter.
 
 ## Distribution
 
@@ -457,11 +455,8 @@ Desktop and Android write the same files, so a vault copied between them opens e
 
 ## Contributing
 
-ZenGarden is a personal portfolio project and is **not open to outside contributions** — see
-[CONTRIBUTING.md](.github/CONTRIBUTING.md). Bug reports are welcome, and the code is MIT licensed,
-so forking it is explicitly fine.
-
-Found a security vulnerability? Do not open a public issue — email <hello@larrydarko.dev>. See
+ZenGarden is no longer maintained, so it takes no contributions, bug reports or feature requests. The
+code is MIT licensed, so forking it is explicitly fine. For what this means for security, see
 [SECURITY.md](.github/SECURITY.md).
 
 ## License

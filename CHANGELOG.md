@@ -7,6 +7,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Changed
+
+- ZenGarden is no longer maintained. 2.1.3 is the last release, and there will be no more fixes,
+  including security fixes. The app keeps working and your journal files are untouched.
+
 ## [2.1.3] - 2026-12-08
 
 ### Added
