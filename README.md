@@ -310,12 +310,12 @@ To share the app with others:
 
 ## Tech Stack
 
-- **Desktop:** Electron 44, electron-vite 5 (Linux releases; macOS builds from source)
+- **Desktop:** Electron 45, electron-vite 6 (Linux releases; macOS builds from source)
 - **Mobile:** Capacitor 8 (native Android app, builds from source)
 - **Frontend:** Vue 3, TypeScript (strict), Vite, SCSS, vue-i18n
 - **Storage:** Vault folder of plain JSON files, written atomically
 - **Security:** Sandboxed renderer + context-isolated preload bridge, Zod-validated IPC arguments
-- **Testing:** [Vitest](https://vitest.dev) + jsdom (467 tests across 36 test files, 80% coverage enforced)
+- **Testing:** [Vitest](https://vitest.dev) + jsdom (503 tests across 41 test files, 80% coverage enforced)
 - **Code Quality:** [@larrydarko/lint-config](https://www.npmjs.com/package/@larrydarko/lint-config) — one shared package that bundles [ESLint](https://eslint.org) (flat config), [Prettier](https://prettier.io), [Stylelint](https://stylelint.io), knip, jscpd, husky + lint-staged + commitlint, and the CI gates
 - **Build Tools:** [electron-vite](https://electron-vite.org) + Electron Builder + Capacitor CLI
 - **CI:** GitHub Actions — 16 convention checks → type-check → build → tests at 80% coverage
@@ -357,16 +357,15 @@ src/
     │   └── adapters/
     │       ├── factory.ts       → Auto-detects Electron or Capacitor, caches adapter
     │       ├── electron.ts      → IPC bridge to main process
-    │       ├── capacitor.ts     → Capacitor Filesystem + Web Crypto
+    │       ├── capacitor.ts     → Capacitor Filesystem, fixed Android vault
     │       └── capacitor/
-    │           ├── db.ts        → Mobile JSON file I/O
-    │           └── crypto.ts    → PBKDF2 via Web Crypto API
+    │           └── db.ts        → Mobile JSON file I/O
     ├── styles/                  → SCSS design system (variables, mixins, themes, components)
     ├── utils/
     │   ├── platform.ts          → Runtime platform detection
     │   └── logger.ts            → Renderer-side logging
     └── locales/                 → 8 language bundles (en, es, it, fr, de, pt, zh, ja)
-tests/                           → Mirrors src/ — 39 test files, 491 tests
+tests/                           → Mirrors src/ — 41 test files, 503 tests
 ```
 
 ## Architecture
@@ -401,7 +400,7 @@ Mobile App
 │       ├── Filesystem API (JSON file operations)
 │       └── Preferences API (platform probe)
 └── Data Storage
-    └── Android: Documents/ZenGarden/data/
+    └── Android: Documents/ZenGarden/
 ```
 
 ### Storage Adapter Pattern
